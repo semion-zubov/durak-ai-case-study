@@ -1,26 +1,157 @@
-# Durak AI case study
+# Durak AI | Decision-Making Under Uncertainty
 
-I built a two-player Durak engine in Python and trained a PyTorch agent to choose legal moves. Durak starts with a hidden draw pile and opponent hand. Once the pile is empty, the opponent's remaining cards can be deduced from the cards you hold and the cards that have been played or discarded.
+A two-player card game AI combining neural networks, game tree search and simulation-based training to make decisions under imperfect information.
 
-## Model and training
+**Python · PyTorch · Neural Networks · Minimax · Statistical Evaluation**
 
-The agent uses eight feed-forward models, one for each combination of four decision phases and two draw-pile states. Each model scores legal state and action pairs using features such as card strength, the table, and known opponent cards.
+---
 
-I collected games against heuristic, simple, random, and frozen PyTorch opponents. A memoized minimax solver supplied training labels for small endgames. To evaluate a candidate stage model, I swapped it into eight teammate lineups and compared it with the current version of that stage. Each matchup held the other stage models fixed.
+## Key Results
 
-## Paired evaluation
+| Metric | Result |
+|---|---:|
+| Final win rate | **70.56%** |
+| Held-out evaluation games | 20,000 |
+| Simulated training games | 300,000 |
+| Specialised neural networks | 8 |
+| Final session improvement | +3.19 percentage points |
+| 95% confidence interval for improvement | +2.40 to +3.98 pp |
+| Solver assistance during evaluation | Disabled |
 
-In each training session, the starting and retained teams faced the same held-out deals and opponent assignments. I played each deal twice, swapping which player controlled each initial hand while preserving draw order. During the final tests, the models chose their highest-scoring legal moves with exploration and solver assistance disabled. The held-out games were separate from stage selection.
+---
 
-## Results
+## Overview
 
-| Training session | Games per team | Starting team | Retained team | Win rate gain |
-| --- | ---: | ---: | ---: | ---: |
-| 14 November 2026 | 10,000 | 6,461 wins (64.61%) | 6,796 wins (67.96%) | +3.35 percentage points |
-| 19 November 2026 | 20,000 | 13,473 wins (67.365%) | 14,111 wins (70.555%) | +3.19 percentage points |
+I built a two-player Durak game engine in Python and trained a PyTorch agent to evaluate legal moves across different phases of the game.
 
-The approximate paired 95% confidence intervals for the gains were +2.16 to +4.54 percentage points and +2.40 to +3.98 percentage points, respectively. Each deal contributes one comparison across its two hand assignments.
+Durak presents an interesting machine learning challenge because the available information changes throughout the game.
 
-I used the 14 November retained checkpoints to initialize the 19 November session. In the second session I doubled fresh training games per round from 10,000 to 20,000 and increased the stage matchup size from 100 to 150 games. Each gain compares a retained team with its own starting team on that session's held-out schedule.
+Initially, both the opponent's hand and the draw pile are hidden. Once the draw pile is exhausted, the opponent's remaining cards can be deduced from the cards held, played and discarded.
 
-Source code available on request.
+This creates a transition from imperfect to perfect information within a single game.
+
+---
+
+## Model Architecture
+
+The agent consists of eight specialised feed-forward neural networks, corresponding to four decision phases and two draw-pile states.
+
+| Decision phase | Draw pile available | Draw pile empty |
+|---|:---:|:---:|
+| Phase 1 | Model 1 | Model 2 |
+| Phase 2 | Model 3 | Model 4 |
+| Phase 3 | Model 5 | Model 6 |
+| Phase 4 | Model 7 | Model 8 |
+
+Each model evaluates legal state-action pairs using features such as:
+
+- Card strength
+- Current table configuration
+- Known opponent cards
+- Available game information
+
+During evaluation, the agent selects the highest-scoring legal move.
+
+---
+
+## Training Methodology
+
+Training data was generated through simulated games against a mixture of opponents:
+
+- Heuristic agents
+- Simple rule-based agents
+- Random agents
+- Frozen PyTorch agents
+
+A memoised minimax solver supplied training labels for small endgames.
+
+To evaluate a candidate stage model, I integrated it into eight different teammate lineups and compared its performance with the current version of that stage.
+
+All other stage models remained fixed within each matchup, allowing the contribution of an individual model to be evaluated under controlled conditions.
+
+---
+
+## Evaluation Methodology
+
+I used a paired evaluation approach to reduce the influence of initial card distribution and opponent selection.
+
+- Identical held-out deals for both model teams
+- Identical opponent assignments
+- Each deal played twice with initial hands swapped
+- Preserved draw order
+- Exploration disabled
+- Minimax solver disabled
+- Evaluation games kept separate from model selection
+
+Each deal contributed one paired comparison across its two hand assignments.
+
+---
+
+## Experimental Results
+
+| Training session | Games per team | Starting team | Retained team | Improvement |
+|---|---:|---:|---:|---:|
+| 14 Nov 2026 | 10,000 | 64.61% | 67.96% | +3.35 pp |
+| 19 Nov 2026 | 20,000 | 67.365% | 70.555% | +3.19 pp |
+
+### Statistical Confidence
+
+| Training session | Win rate gain | Paired 95% confidence interval |
+|---|---:|---:|
+| 14 Nov 2026 | +3.35 pp | +2.16 to +4.54 pp |
+| 19 Nov 2026 | +3.19 pp | +2.40 to +3.98 pp |
+
+*pp = percentage points. Confidence intervals are approximate.*
+
+The retained checkpoints from 14 November were used to initialise the training session on 19 November.
+
+During the second session, I increased:
+
+- Fresh training games per round from 10,000 to 20,000
+- Stage matchup size from 100 to 150 games
+
+Each improvement compares the retained team with its own starting team on the same held-out evaluation schedule.
+
+---
+
+## Technical Challenges
+
+- Decision-making under imperfect information
+- State-action feature engineering
+- Training specialised neural networks across multiple game phases
+- Generating accurate endgame labels using minimax
+- Evaluating individual models within a multi-model system
+- Reducing evaluation variance through paired comparisons
+- Separating model selection from final performance evaluation
+
+---
+
+## Technical Stack
+
+| Area | Technologies and Methods |
+|---|---|
+| Programming | Python |
+| Deep Learning | PyTorch |
+| Model Architecture | Feed-forward Neural Networks |
+| Game Theory | Minimax, Memoisation |
+| Decision-Making | State-Action Evaluation |
+| Model Selection | Controlled Matchups |
+| Statistical Evaluation | Paired Comparisons, Confidence Intervals |
+
+---
+
+## Source Code
+
+The implementation and trained models are currently private.
+
+This repository documents the model architecture, training methodology, evaluation protocol and experimental results.
+
+---
+
+## Author
+
+**Semion Zubov**
+
+Python Engineer | Machine Learning | Algorithm Development
+
+[LinkedIn](https://www.linkedin.com/in/semion-zubov/) · [GitHub](https://github.com/semion-zubov)
