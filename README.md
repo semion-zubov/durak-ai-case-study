@@ -1,3 +1,5 @@
+![Durak AI](./durak-banner.png)
+
 # Durak AI | Decision-Making Under Uncertainty
 
 A two-player card game AI combining neural networks, game tree search and simulation-based training to make decisions under imperfect information.
