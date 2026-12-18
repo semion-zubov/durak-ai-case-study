@@ -1,0 +1,20 @@
+{
+  "compared_prefix_deals": 5000,
+  "first_session": "2026-11-14",
+  "second_session": "2026-11-19",
+  "first_schedule_deals": 5000,
+  "second_schedule_deals": 10000,
+  "initial_states_equal": 5000,
+  "draw_piles_equal": 5000,
+  "opponent_type_equal": 5000,
+  "opponent_alias_equal": 5000,
+  "game_seeds_equal": 5000,
+  "schedule_sha256": [
+    "92a1aafab56d22c79920c6f098e09dd270b22683337b3cc58d55b66898bafe11",
+    "cac428024d307f72a6828ad0808551c7ec709162f4c6eeaeae714505e99ec40a"
+  ],
+  "prefix_outcome_agreement": 0.846,
+  "original_opponent_teams_compared": 4,
+  "identical_original_opponent_teams": 0,
+  "evidence": "Saved schedules compared with restricted built-in-only deserialisation; generator and evaluation ordering inspected; aggregate findings only. Current source inspection cannot establish an immutable as-run code snapshot."
+}

@@ -1,0 +1,12 @@
+{
+  "statistical_and_validation_tests_passed": 19,
+  "full_pipeline_execution": "passed",
+  "repeated_execution_preserves_readme_and_banner": true,
+  "banner_matches_original": true,
+  "raw_numeric_csvs_unchanged": true,
+  "figure_png_count": 9,
+  "figure_svg_count": 9,
+  "privacy_scan": "No absolute private paths, private repository URLs, engine/weights/checkpoints or credentials detected in publication files.",
+  "schedule_overlap": "Complete 5,000-deal shared prefix verified; sessions not independent.",
+  "remaining_uncertainty": "As-run execution differences are not fully explained by saved schedules and model snapshots."
+}

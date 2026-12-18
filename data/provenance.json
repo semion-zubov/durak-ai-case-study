@@ -1,0 +1,16 @@
+[
+  {
+    "session": "2026-11-14",
+    "json_sha256": "787fa6bbdeb103e592c58a091fc19399b975e035bb51cf357eb0076a2f4e6ee2",
+    "markdown_sha256": "8467f0a069bdd3bc9017f24ade8cbbf5f5ec9cd1dc46b7b564e9a6dadcc18bad",
+    "markdown_checks_passed": 1248,
+    "pairing": "Consecutive outcomes: unswapped then swapped; same schedule for both teams. Verified in evaluator; deal identities absent in JSON."
+  },
+  {
+    "session": "2026-11-19",
+    "json_sha256": "85d7082af070cf87dde2dc3d33fd4f529741791c16cec8c9a4ab8836929b815a",
+    "markdown_sha256": "c4331680a393befffbac152aaccffc67d6d210d9a005b6aa42cbfc3abffb585a",
+    "markdown_checks_passed": 1136,
+    "pairing": "Consecutive outcomes: unswapped then swapped; same schedule for both teams. Verified in evaluator; deal identities absent in JSON."
+  }
+]

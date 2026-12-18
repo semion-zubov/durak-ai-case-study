@@ -1,0 +1,5 @@
+session,team,games,wins,draws,losses,unfinished,win_rate_pct,mean_reward
+2026-11-14,starting_baseline,10000,6461,455,3084,0,64.61,0.3377
+2026-11-14,retained_team,10000,6796,443,2761,0,67.96,0.4035
+2026-11-19,starting_baseline,20000,13473,922,5605,0,67.365,0.3934
+2026-11-19,retained_team,20000,14111,837,5052,0,70.555,0.45295
